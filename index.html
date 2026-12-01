@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Housewarming Ceremony — Bulkan & Gandhimathy</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#fff6dc;--bg2:#ffe9b0;--ink:#7a0f24;--ink2:#2b2a6b;--gold:#b8860b;--gold2:#e8b923;--card:rgba(255,252,240,.85);--saffron:#f08a00;--leaf:#2f7d32;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0a12;--bg2:#3d1020;--ink:#ffd98a;--ink2:#f3e6c4;--gold:#e8b923;--gold2:#ffd54a;--card:rgba(60,16,30,.85)}}
+:root[data-theme="dark"]{--bg:#2a0a12;--bg2:#3d1020;--ink:#ffd98a;--ink2:#f3e6c4;--gold:#e8b923;--gold2:#ffd54a;--card:rgba(60,16,30,.85)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 60%);color:var(--ink);font-family:"Cormorant Garamond","Noto Serif Tamil",Georgia,serif;font-size:1.25rem;line-height:1.6;text-align:center;overflow-x:hidden}
+body.locked{overflow:hidden;height:100%}
+html[lang=ta] body{font-family:"Noto Serif Tamil","Cormorant Garamond",serif;line-height:1.8}
+h1,h2,.script{font-family:"Great Vibes","Noto Serif Tamil",cursive;font-weight:400;margin:0}
+html[lang=ta] h1,html[lang=ta] h2,html[lang=ta] .script{font-family:"Noto Serif Tamil",serif;font-weight:700}
+.gold{background:linear-gradient(100deg,#8a5a00 20%,#ffd54a 45%,#fff3b0 50%,#ffd54a 55%,#8a5a00 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;perspective:1400px;background:var(--bg2)}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#5a0d1c,#8c1530 50%,#5a0d1c);transition:transform 1.8s cubic-bezier(.7,0,.2,1);border:6px solid var(--gold);box-shadow:inset 0 0 60px #0006}
+.door::before{content:"";position:absolute;inset:14px;border:2px solid var(--gold2);background:repeating-linear-gradient(45deg,#0000 0 18px,#e8b92322 18px 20px)}
+.door.l{left:0;transform-origin:left;border-right-width:3px}.door.r{right:0;transform-origin:right;border-left-width:3px}
+#gate.open .l{transform:rotateY(-105deg)}#gate.open .r{transform:rotateY(105deg)}
+#gate.open{pointer-events:none;animation:fade .6s 1.5s forwards}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+.gate-core{position:relative;z-index:3;padding:1rem;transition:opacity .5s}
+#gate.open .gate-core{opacity:0}
+.om{font-size:5rem;line-height:1;color:var(--gold2);text-shadow:0 0 24px #ffb300;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 50px #ffd54a,0 0 10px #fff}}
+.gate-core p{color:#ffe9b0;margin:.5rem 0}
+.gate-core .names{font-size:clamp(1.9rem,9vw,2.6rem);color:#fff3b0;font-family:"Great Vibes",cursive}
+.btn{display:inline-block;margin-top:1rem;padding:.7rem 2rem;border-radius:99px;border:2px solid var(--gold2);background:linear-gradient(#f5c842,#c98f0a);color:#4a0a14;font:700 1.15rem "Cormorant Garamond",serif;cursor:pointer;text-decoration:none;animation:pulse 2s infinite}
+html[lang=ta] .btn{font-family:"Noto Serif Tamil",serif;font-size:1rem}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffd54aaa}100%{box-shadow:0 0 0 22px #ffd54a00}}
+.btn:focus-visible,.lang:focus-visible{outline:3px solid var(--ink2);outline-offset:3px}
+/* ---------- garland ---------- */
+.garland{position:fixed;top:0;left:0;right:0;height:46px;z-index:20;pointer-events:none;padding-top:env(safe-area-inset-top,0px);background:radial-gradient(circle at 12px 14px,#f08a00 0 9px,#0000 10px) 0 0/24px 28px repeat-x,radial-gradient(circle at 24px 22px,#ffc400 0 9px,#0000 10px) 0 0/24px 28px repeat-x;filter:drop-shadow(0 3px 2px #0003);animation:sway 5s ease-in-out infinite;transform-origin:top}
+@keyframes sway{50%{transform:skewX(.8deg) translateY(2px)}}
+.side{position:fixed;top:0;bottom:0;width:20px;z-index:19;pointer-events:none;background:radial-gradient(circle at 10px 10px,#f08a00 0 8px,#0000 9px) 0 0/20px 22px repeat-y,radial-gradient(circle at 10px 21px,#ffc400 0 8px,#0000 9px) 0 0/20px 22px repeat-y}
+.side.l{left:0}.side.r{right:0}
+.lang{position:fixed;top:calc(52px + env(safe-area-inset-top,0px));right:30px;z-index:30;padding:.3rem 1rem;border-radius:99px;border:1.5px solid var(--gold);background:var(--card);color:var(--ink);font:600 1rem "Noto Serif Tamil",serif;cursor:pointer}
+/* ---------- petals ---------- */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:15}
+.petal{position:absolute;top:-30px;border-radius:70% 0 70% 0;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(720deg)}}
+/* ---------- sections ---------- */
+main{position:relative;z-index:5;max-width:720px;margin:0 auto;padding:4.5rem 2.2rem 2rem}
+section{padding:3rem 0;position:relative}
+.rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity 1s,transform 1s}
+.rv.in{opacity:1;transform:none}
+.blessing{font-size:1.1rem;color:var(--ink2);font-style:italic}
+.hero h1{font-size:clamp(3.6rem,15vw,6.6rem);line-height:1.05}
+.hero .host{font-family:"Great Vibes","Noto Serif Tamil",cursive;font-size:clamp(2.2rem,8vw,3.4rem);margin:1rem 0 .3rem}
+html[lang=ta] .hero .host{font-family:"Noto Serif Tamil";font-size:1.7rem}
+.hero .om{font-size:4rem;animation:glow 2.4s infinite, bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.divider{display:flex;align-items:center;gap:.8rem;color:var(--gold);margin:1.4rem auto;max-width:360px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#0000,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+.divider i{font-style:normal;animation:spin 8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lamps{display:flex;justify-content:space-between;align-items:flex-end;margin:0 auto;max-width:420px}
+.diya{position:relative;width:70px;height:34px;margin:auto;border-radius:0 0 70px 70px;background:linear-gradient(#e8b923,#8a5a00);box-shadow:0 0 30px #ffb30088}
+.diya::before{content:"";position:absolute;left:50%;top:-30px;width:14px;height:32px;margin-left:-7px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(#fff 10%,#ffd54a 40%,#f08a00 80%);transform-origin:50% 100%;animation:flame 1.1s ease-in-out infinite alternate;filter:blur(.4px)}
+@keyframes flame{0%{transform:scale(1,1) rotate(-3deg)}100%{transform:scale(.88,1.15) rotate(3deg)}}
+.kalash{width:110px;margin:0 auto}
+.kalash svg{width:100%;height:auto;overflow:visible}
+.card{position:relative;background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:2rem 1.4rem;box-shadow:0 12px 40px #b8860b33;overflow:hidden}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);border-radius:16px;pointer-events:none}
+.card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,#0000,#fff6,#0000);animation:sweep 6s infinite}
+@keyframes sweep{60%,100%{left:130%}}
+h2{font-size:clamp(2.3rem,9vw,3.4rem);margin-bottom:.6rem}
+html[lang=ta] h2{font-size:1.9rem}
+.row{display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.pill{border:1.5px solid var(--gold);border-radius:14px;padding:.6rem 1.2rem;font-weight:700;font-size:1.25rem}
+.pill small{display:block;font-size:.85rem;font-weight:500;color:var(--ink2);opacity:.85}
+.addr{font-size:1.35rem;font-weight:700;line-height:1.5}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1rem}
+.count div{background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:.8rem .2rem}
+.count b{display:block;font-size:clamp(1.8rem,8vw,2.8rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:.95rem;color:var(--ink2)}
+#qr{display:inline-block;padding:12px;background:#fff;border-radius:14px;border:3px solid var(--gold);margin:1rem 0}
+#qr img,#qr canvas{display:block}
+.rangoli{width:180px;height:180px;margin:1rem auto 0;animation:spin 40s linear infinite}
+footer{padding:2rem 0 3rem;font-size:1.2rem}
+footer .script{font-size:2.6rem}
+html{-webkit-text-size-adjust:100%}
+.door::after{content:"";position:absolute;inset:30px;border:8px dotted #e8b923aa;border-radius:6px;pointer-events:none}
+.ring{position:absolute;top:76%;width:46px;height:46px;border-radius:50%;border:6px solid var(--gold2);box-shadow:0 3px 6px #0009,inset 0 0 6px #0009}
+.l .ring{right:24px}.r .ring{left:24px}
+.deco{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;transition:opacity .6s .3s}
+#gate.open .deco{opacity:0}
+.mwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#mand{width:min(640px,135vw);height:min(640px,135vw);opacity:.32;animation:spin 90s linear infinite}
+.torana{position:absolute;top:0;left:0;right:0;height:34px;background:radial-gradient(circle at 12px 16px,#f08a00 0 10px,#0000 11px) 0 0/24px 32px repeat-x,radial-gradient(circle at 24px 24px,#ffc400 0 10px,#0000 11px) 0 0/24px 32px repeat-x;filter:drop-shadow(0 3px 3px #0008)}
+#leaves{position:absolute;top:24px;left:0;right:0}
+.tl{position:absolute;top:0;width:16px;border-radius:20% 20% 50% 50%/10% 10% 90% 90%;background:linear-gradient(135deg,#4caf50,#1b5e20);transform-origin:50% 0;animation:leaf 3s ease-in-out infinite alternate}
+@keyframes leaf{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.bell{position:absolute;top:70px;font-size:2.2rem;transform-origin:50% -34px;animation:leaf 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 2px 3px #0008)}
+.bell::before{content:"";position:absolute;left:50%;top:-36px;width:2px;height:36px;background:var(--gold2)}
+.rg{position:absolute;left:50%;bottom:-150px;width:340px;height:340px;margin-left:-170px;animation:spin 50s linear infinite}
+.lamp{position:absolute;bottom:0;width:90px;padding-top:40px;display:flex;flex-direction:column;align-items:center}
+.lamp.l{left:3%}.lamp.r{right:3%}
+.lamp .diya{margin:0 0 -2px}
+.stem{display:block;width:12px;height:clamp(80px,15vh,140px);border-radius:6px;background:linear-gradient(90deg,#8a5a00,#ffd54a,#8a5a00)}
+.base{display:block;width:76px;height:18px;border-radius:50% 50% 8px 8px;background:linear-gradient(#ffd54a,#8a5a00)}
+.bn{position:absolute;bottom:0;width:0;height:0}
+.bn.l{left:60px}.bn.r{right:60px}
+.bl{position:absolute;bottom:0;left:-22px;width:44px;height:clamp(150px,28vh,260px);border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(90deg,#2e7d32,#7cc47f 50%,#1b5e20);transform-origin:50% 100%;transform:rotate(var(--r));animation:sw2 4s ease-in-out infinite alternate}
+@keyframes sw2{from{transform:rotate(calc(var(--r) - 3deg))}to{transform:rotate(calc(var(--r) + 3deg))}}
+.gate-core{padding-top:3rem}
+.bn,.bell,.rg,.ring,.door::after{display:none}
+#mand{opacity:.2}
+.way{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+.way h2,.way p{margin:0;max-width:30ch}
+.way .btn{margin:0;animation:none;width:min(260px,100%);text-align:center}
+.way #qr{margin:0;flex:none}
+.way .rangoli{margin:.5rem 0 0;width:140px;height:140px;flex:none}
+.orn{color:var(--gold2);letter-spacing:.5em;font-size:1.1rem;margin:.3rem 0}
+.sloka{font-family:"Noto Serif Tamil",serif;color:#ffe9b0;font-size:1rem;margin-bottom:.4rem}
+@media (max-width:600px){.lamp{width:60px;transform:scale(.7);transform-origin:bottom}.lamp.l{left:0}.lamp.r{right:0}.bn.l{left:20px}.bn.r{right:20px}.bell{font-size:1.7rem}}
+@media (max-width:430px){main{padding:4.5rem 1.7rem 2rem}.pill{font-size:1.1rem;padding:.5rem .9rem}.lang{right:26px}.addr{font-size:1.2rem}.count{gap:.4rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="door l"><i class="ring"></i></div><div class="door r"><i class="ring"></i></div>
+  <div class="deco">
+    <div class="mwrap"><div id="mand"></div></div>
+    <div class="torana"></div><div id="leaves"></div>
+    <span class="bell" style="left:6%">🔔</span><span class="bell" style="right:6%">🔔</span>
+    <div id="rg" class="rg"></div>
+    <div class="bn l" id="bnl"></div><div class="bn r" id="bnr"></div>
+    <div class="lamp l"><div class="diya"></div><i class="stem"></i><i class="base"></i></div>
+    <div class="lamp r"><div class="diya"></div><i class="stem"></i><i class="base"></i></div>
+  </div>
+  <div class="gate-core">
+    <div class="om">ॐ</div>
+    <div class="sloka">|| ஓம் ஸ்ரீ கணேசாய நமஃ ||</div>
+    <p data-en="With the blessings of the Almighty" data-ta="இறைவன் அருளுடன்">With the blessings of the Almighty</p>
+    <div class="names">Bulkan &amp; Gandhimathy</div>
+    <div class="orn">❖ ✦ ❖</div>
+    <p data-en="invite you into their new home" data-ta="தங்களை எங்கள் புது இல்லத்திற்கு அழைக்கிறோம்">invite you into their new home</p>
+    <button class="btn" id="openBtn" data-en="Open the door" data-ta="கதவைத் திற">Open the door</button>
+  </div>
+</div>
+
+<div class="garland"></div><div class="side l"></div><div class="side r"></div>
+<button class="lang" id="lang" aria-label="Switch language">தமிழ்</button>
+<div id="petals" aria-hidden="true"></div>
+
+<main>
+  <section class="hero">
+    <div class="om">ॐ</div>
+    <p class="blessing" data-en="With immense joy and gratitude to the Almighty" data-ta="இறைவனின் அருளுடனும் நன்றியுடனும்">With immense joy and gratitude to the Almighty</p>
+    <div class="host gold">Mr. Bulkan &amp; Mrs. Gandhimathy</div>
+    <p data-en="cordially invite you to grace the auspicious occasion of our" data-ta="தங்களை அன்புடன் அழைக்கிறோம் — எங்கள்">cordially invite you to grace the auspicious occasion of our</p>
+    <h1 class="gold" data-en="Housewarming Ceremony" data-ta="புதுமனை புகுவிழா">Housewarming Ceremony</h1>
+    <div class="divider"><i>✿</i></div>
+    <div class="lamps"><div class="diya"></div>
+      <div class="kalash"><svg viewBox="0 0 120 140"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8a5a00"/><stop offset=".5" stop-color="#ffd54a"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs>
+        <g fill="#2f7d32"><path d="M60 40C30 30 14 10 8 0c28 4 46 18 52 40z"/><path d="M60 40C90 30 106 10 112 0c-28 4-46 18-52 40z"/><path d="M60 40C50 20 50 8 60-6c10 14 10 26 0 46z"/></g>
+        <ellipse cx="60" cy="34" rx="20" ry="26" fill="#8b5a2b"/><path d="M40 44h40l8 10H32z" fill="url(#g)"/>
+        <path d="M32 54h56c14 26 10 66-28 72-38-6-42-46-28-72z" fill="url(#g)"/><text x="60" y="98" text-anchor="middle" font-size="30" fill="#b3122b">ॐ</text></svg></div>
+      <div class="diya"></div></div>
+  </section>
+
+  <section class="rv">
+    <div class="card">
+      <p class="script gold" style="font-size:2rem" data-en="May your presence bring joy and prosperity to our new home." data-ta="தங்கள் வருகை எங்கள் புது இல்லத்திற்கு மகிழ்ச்சியையும் செழிப்பையும் தரட்டும்.">May your presence bring joy and prosperity to our new home.</p>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2 class="gold" data-en="The Auspicious Day" data-ta="விழா நாள்">The Auspicious Day</h2>
+    <div class="row">
+      <div class="pill"><small data-en="Day" data-ta="கிழமை">Day</small><span data-en="Sunday" data-ta="ஞாயிறு">Sunday</span></div>
+      <div class="pill"><small data-en="Date" data-ta="தேதி">Date</small>13.12.2026</div>
+      <div class="pill"><small data-en="Time" data-ta="நேரம்">Time</small>6:00 – 7:30 AM</div>
+    </div>
+    <div class="divider"><i>✿</i></div>
+    <p class="script" style="font-size:2rem" data-en="Our New Residence" data-ta="எங்கள் புதிய இல்லம்">Our New Residence</p>
+    <p class="addr" data-en="No. 35 / 4th Floor, Ori Castle Apartment, Ori Salai, Golden George Nagar, Mogappair East, Chennai – 37." data-ta="எண் 35 / 4வது தளம், ஓரி கேஸில் அபார்ட்மென்ட், ஓரி சாலை, கோல்டன் ஜார்ஜ் நகர், மொகப்பேர் கிழக்கு, சென்னை – 37.">No. 35 / 4th Floor, Ori Castle Apartment, Ori Salai, Golden George Nagar, Mogappair East, Chennai – 37.</p>
+  </section>
+
+  <section class="rv">
+    <h2 class="gold" data-en="Counting Down" data-ta="விழாவிற்கு இன்னும்">Counting Down</h2>
+    <div class="count" id="count"><div><b id="d">00</b><span data-en="Days" data-ta="நாட்கள்">Days</span></div><div><b id="h">00</b><span data-en="Hours" data-ta="மணி">Hours</span></div><div><b id="m">00</b><span data-en="Mins" data-ta="நிமிடம்">Mins</span></div><div><b id="s">00</b><span data-en="Secs" data-ta="வினாடி">Secs</span></div></div>
+  </section>
+
+  <section class="rv way">
+    <h2 class="gold" data-en="Find Your Way" data-ta="வழி அறிய">Find Your Way</h2>
+    <p data-en="Scan with your phone camera to open the location in Google Maps." data-ta="கூகுள் மேப்ஸில் இடத்தைக் காண ஸ்கேன் செய்யவும்.">Scan with your phone camera to open the location in Google Maps.</p>
+    <div id="qr"></div>
+    <a class="btn" href="https://www.google.com/maps/place/35HM%2BGW5+TNHB+40+HIG+(Tamil+Nadu+Housing+board),+Ohari+Salai+Rd,+Golden+George+Nagar,+Mogappair+East,+Chennai,+Tamil+Nadu+600050/data=!4m2!3m1!1s0x3a5261fef96231f9:0x28fd6c4bf58066d8" target="_blank" rel="noopener" data-en="Get directions" data-ta="வழிகாட்டுதல்">Get directions</a>
+    <svg class="rangoli" viewBox="-50 -50 100 100"><g fill="none" stroke-width="1.6"><g id="pet"><ellipse cx="0" cy="-28" rx="7" ry="16" fill="#e91e63" stroke="#fff"/></g>
+      <use href="#pet" transform="rotate(30)"/><use href="#pet" transform="rotate(60)"/><use href="#pet" transform="rotate(90)"/><use href="#pet" transform="rotate(120)"/><use href="#pet" transform="rotate(150)"/><use href="#pet" transform="rotate(180)"/><use href="#pet" transform="rotate(210)"/><use href="#pet" transform="rotate(240)"/><use href="#pet" transform="rotate(270)"/><use href="#pet" transform="rotate(300)"/><use href="#pet" transform="rotate(330)"/>
+      <circle r="14" fill="#ffc400" stroke="#f08a00"/><circle r="6" fill="#7a0f24"/></g></svg>
+  </section>
+
+  <footer class="rv">
+    <p class="blessing" data-en="Your presence will make our function more auspicious and joyful." data-ta="தங்கள் வருகை எங்கள் விழாவை மேலும் சிறப்பாக்கும்.">Your presence will make our function more auspicious and joyful.</p>
+    <div class="divider"><i>✿</i></div>
+    <p data-en="With best wishes," data-ta="அன்புடன்,">With best wishes,</p>
+    <div class="script gold">C. Bulkan &amp; P. S. Gandhimathy</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  function ring(el,L,gold){var s='<svg viewBox="-100 -100 200 200" width="100%" height="100%">';
+    L.forEach(function(l){for(var i=0;i<l[3];i++)s+='<ellipse cx="0" cy="-'+l[0]+'" rx="'+l[1]+'" ry="'+l[2]+'" fill="'+(gold?'none':l[4])+'" stroke="'+(gold?'#e8b923':'#fff')+'" stroke-width="'+(gold?1.2:.8)+'" transform="rotate('+i*360/l[3]+')"/>';});
+    s+=gold?'<circle r="94" fill="none" stroke="#e8b923" stroke-width="1.5" stroke-dasharray="2 4"/><circle r="10" fill="none" stroke="#e8b923"/>':'<circle r="9" fill="#7a0f24" stroke="#fff"/>';
+    el.innerHTML=s+'</svg>';}
+  ring(document.getElementById('mand'),[[76,9,20,24],[56,8,16,16],[38,6,12,12],[22,4,8,8]],true);
+  ring(document.getElementById('rg'),[[82,10,20,16,'#e91e63'],[60,9,16,16,'#ffc400'],[40,7,13,12,'#fff7e0'],[22,5,9,8,'#2f7d32']],false);
+  var lv=document.getElementById('leaves'),N=Math.ceil(innerWidth/22);
+  for(var i=0;i<N;i++){var t=document.createElement('span');t.className='tl';t.style.cssText='left:'+i*22+'px;height:'+(34+(i%3)*14)+'px;animation-delay:-'+(i%7)*.4+'s';lv.appendChild(t);}
+  [['bnl',[-50,-28,-8,12,34]],['bnr',[50,28,8,-12,-34]]].forEach(function(b){var e=document.getElementById(b[0]);b[1].forEach(function(r,i){var d=document.createElement('i');d.className='bl';d.style.cssText='--r:'+r+'deg;animation-delay:-'+i*.7+'s;height:calc(clamp(150px,28vh,260px) - '+Math.abs(r)*.6+'px)';e.appendChild(d);});});
+  var qrDone=false;
+  function makeQR(){try{new QRCode(document.getElementById('qr'),{text:'https://www.google.com/maps/search/?api=1&query=35HM%2BGW5+Chennai',width:180,height:180,colorDark:'#7a0f24',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}catch(e){}}
+  makeQR();
+  /* language */
+  var lang='en',btn=document.getElementById('lang');
+  btn.onclick=function(){lang=lang==='en'?'ta':'en';document.documentElement.lang=lang;btn.textContent=lang==='en'?'தமிழ்':'English';
+    document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset[lang];});};
+  /* gate */
+  document.getElementById('openBtn').onclick=function(){
+    document.getElementById('gate').classList.add('open');
+    setTimeout(function(){document.body.classList.remove('locked');},1500);
+    setTimeout(function(){var g=document.getElementById('gate');if(g)g.remove();},2300);
+  };
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e);});
+  /* petals */
+  var P=document.getElementById('petals'),cols=['#f08a00','#ffc400','#e91e63','#ff7043','#ffe082'];
+  for(var i=0;i<26;i++){var p=document.createElement('span');p.className='petal';var s=8+Math.random()*10;
+    p.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s*1.3+'px;background:'+cols[i%5]+';opacity:.85;--dx:'+(Math.random()*160-80)+'px;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:-'+Math.random()*18+'s';P.appendChild(p);}
+  /* countdown to 13 Dec 2026, 6:00 AM IST */
+  var T=new Date('2026-12-13T06:00:00+05:30').getTime();
+  function z(n){return String(n).padStart(2,'0');}
+  function tick(){var t=Math.max(0,T-Date.now());
+    document.getElementById('d').textContent=z(Math.floor(t/864e5));
+    document.getElementById('h').textContent=z(Math.floor(t%864e5/36e5));
+    document.getElementById('m').textContent=z(Math.floor(t%36e5/6e4));
+    document.getElementById('s').textContent=z(Math.floor(t%6e4/1e3));}
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
